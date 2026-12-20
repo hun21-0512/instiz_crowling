@@ -1,4 +1,5 @@
 import requests
+import os
 from bs4 import BeautifulSoup
 from urllib.parse import quote
 import tkinter as tk
@@ -14,7 +15,7 @@ class InstizScraper:
             "accept-encoding": "gzip, deflate, br, zstd",
             "accept-language": "ko-KR,ko;q=0.9",
             "cache-control": "max-age=0",
-            "cookie": "INSTIZID=vd6csbbf1ta51alho4muaep0jf; mobile=1; nocheck=mb; usenight_cookie=1; _ga=GA1.1.534172139.1755499213; __gads=ID=55d3b0c05346b20d:T=1755499213:RT=1755500144:S=ALNI_MZmYOnpWBeA8yaTvTFwyWECuMzQNw; __gpi=UID=00001182146434bc:T=1755499213:RT=1755500144:S=ALNI_MaFAcZJPzYcaJb6nwdJI3YHz_UHNA; __eoi=ID=b46afbf2da417293:T=1755499213:RT=1755500144:S=AA-AfjaHk4VFGQFkT_G3AqXaeAVc; _ga_BWLLNQC3F5=GS2.1.s1755499213$o1$g1$t1755500145$j60$l0$h0; adfit_sdk_id=6511cd8b-83ce-4cd8-8af7-9f4c51cf1832",
+            "cookie": os.environ.get("INSTIZ_COOKIE", ""),
             "priority": "u=0, i",
             "sec-ch-ua": "\"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"139\", \"Chromium\";v=\"139\"",
             "sec-ch-ua-mobile": "?0",
@@ -103,18 +104,7 @@ class InstizPostScraper:
             "accept-encoding": "gzip, deflate, br, zstd",
             "accept-language": "ko-KR,ko;q=0.9",
             "cache-control": "max-age=0",
-            "cookie": (
-                "INSTIZID=vd6csbbf1ta51alho4muaep0jf; mobile=1; nocheck=mb; "
-                "usenight_cookie=1; _ga=GA1.1.534172139.1755499213; "
-                "__gads=ID=55d3b0c05346b20d:T=1755499213:RT=1755500144:"
-                "S=ALNI_MZmYOnpWBeA8yaTvTFwyWECuMzQNw; "
-                "__gpi=UID=00001182146434bc:T=1755499213:RT=1755500144:"
-                "S=ALNI_MaFAcZJPzYcaJb6nwdJI3YHz_UHNA; "
-                "__eoi=ID=b46afbf2da417293:T=1755499213:RT=1755500144:"
-                "S=AA-AfjaHk4VFGQFkT_G3AqXaeAVc; "
-                "_ga_BWLLNQC3F5=GS2.1.s1755499213$o1$g1$t1755500145$j60$l0$h0; "
-                "adfit_sdk_id=6511cd8b-83ce-4cd8-8af7-9f4c51cf1832"
-            ),
+            "cookie": os.environ.get("INSTIZ_COOKIE", ""),
             "priority": "u=0, i",
             "sec-ch-ua": (
                 "\"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"139\", "
